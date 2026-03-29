@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; background: #0f1419; color: #e7ecf3; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+    .card {
+      width: min(420px, 92vw);
+      padding: 2rem;
+      background: #1a2332;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 .5rem; }
+    p { color: #9aa7b8; margin: 0 0 1.25rem; line-height: 1.55; }
+    form { margin: 0; }
+    button {
+      padding: .6rem 1rem;
+      border: 1px solid #2d3a4d;
+      border-radius: 8px;
+      background: transparent;
+      color: #e7ecf3;
+      cursor: pointer;
+      font-size: .9rem;
+    }
+    button:hover { background: #243044; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Welcome, <%= user.displayName %></h1>
+    <p>You are signed in as <strong><%= user.email %></strong>. This page is a simple post-login home; you can add DynamoDB-backed data here later.</p>
+    <form method="post" action="/logout">
+      <button type="submit">Sign out</button>
+    </form>
+  </div>
+</body>
+</html>
